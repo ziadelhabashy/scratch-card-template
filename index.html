@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Scratch Card Surprise – Free HTML Template</title>
+<meta name="description" content="A digital scratch card: scratch off the gold foil with your finger to reveal a gift, a date or a surprise. Free single-file HTML template.">
+<meta name="keywords" content="digital scratch card, scratch off card, surprise gift reveal, date night reveal, virtual gift card, romantic website, gift for girlfriend, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/scratch-card-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digital Scratch Card Surprise – Free HTML Template">
+<meta property="og:description" content="Digital scratch card: scratch off the gold foil to reveal a gift, a date or a surprise. Free HTML template.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/scratch-card-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/scratch-card-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #A3192F;
+    --bg2: #7E0F22;
+    --ink: #FFF3E6;
+    --soft: #F6C9CF;
+    --ticket: #FFF7EC;
+    --tink: #3B0C16;
+    --gold: #E8B74A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(110% 70% at 50% 20%, var(--bg), var(--bg2));
+    color: var(--ink);
+    font: 17px/1.5 "Work Sans", system-ui, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+  main {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3rem;
+    text-align: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  }
+  .to { color: var(--soft); font-weight: 500; }
+  h1 { font-family: "Abril Fatface", Georgia, serif; font-weight: 400; font-size: clamp(2.1rem, 9vw, 3.3rem); line-height: 1.05; max-width: 15ch; }
+
+  .ticket {
+    position: relative; width: min(360px, 100%);
+    background: var(--ticket); color: var(--tink);
+    border-radius: 16px; padding: 1.2rem 1.2rem 1.4rem;
+    box-shadow: 0 30px 50px -24px rgba(0,0,0,.65);
+    -webkit-mask: radial-gradient(circle 12px at 0 62%, transparent 11.5px, #000 12px) left / 51% 100% no-repeat,
+                  radial-gradient(circle 12px at 100% 62%, transparent 11.5px, #000 12px) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 12px at 0 62%, transparent 11.5px, #000 12px) left / 51% 100% no-repeat,
+                  radial-gradient(circle 12px at 100% 62%, transparent 11.5px, #000 12px) right / 51% 100% no-repeat;
+  }
+  .ticket .top { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; font-weight: 700; color: var(--bg); padding-bottom: .9rem; border-bottom: 2px dashed rgba(163,25,47,.3); }
+  .area { position: relative; margin-top: 1rem; border-radius: 12px; overflow: hidden; aspect-ratio: 5 / 4; }
+  .prize {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+    padding: 1rem; text-align: center;
+    background: repeating-linear-gradient(-45deg, #FFEFE0 0 12px, #FFE6D2 12px 24px);
+  }
+  .prize svg { width: 56px; height: 56px; }
+  .prize .label { font-size: .85rem; font-weight: 700; color: var(--bg); }
+  .prize h2 { font-family: "Abril Fatface", Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 7vw, 2.2rem); line-height: 1.05; }
+  .prize p { font-size: 1rem; color: #6B2A36; }
+  canvas#foil { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .7s; }
+  canvas#foil.gone { opacity: 0; pointer-events: none; }
+  .ticket .fine { margin-top: 1rem; font-size: .8rem; color: #7A4A52; }
+
+  .hint { color: var(--soft); min-height: 1.5em; font-weight: 500; }
+  .after { display: flex; flex-direction: column; align-items: center; gap: .8rem; opacity: 0; transition: opacity .8s; }
+  .after.on { opacity: 1; }
+  .after .sign { font-family: "Abril Fatface", serif; font-size: 1.3rem; }
+  .again { background: none; border: 0; color: var(--soft); text-decoration: underline; padding: .6rem; font-size: .95rem; min-height: 44px; }
+
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="to">For {{RECIPIENT}}</p>
+  <h1>{{TITLE}}</h1>
+
+  <div class="ticket">
+    <div class="top"><span>{{TICKET_LEFT}}</span><span>{{TICKET_RIGHT}}</span></div>
+    <div class="area">
+      <div class="prize" aria-live="polite">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="8" y="26" width="48" height="32" rx="3" fill="#A3192F"/>
+          <rect x="4" y="18" width="56" height="12" rx="3" fill="#C8283F"/>
+          <rect x="28" y="18" width="8" height="40" fill="#E8B74A"/>
+          <path d="M32 18c-4-10-16-12-16-5s10 5 16 5zm0 0c4-10 16-12 16-5s-10 5-16 5z" fill="none" stroke="#E8B74A" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <span class="label">{{PRIZE_LABEL}}</span>
+        <h2>{{PRIZE_TITLE}}</h2>
+        <p>{{PRIZE_DETAILS}}</p>
+      </div>
+      <canvas id="foil" aria-label="Scratch the gold foil to reveal your surprise" role="img"></canvas>
+    </div>
+    <p class="fine">{{FINE_PRINT}}</p>
+  </div>
+
+  <p class="hint" id="hint">{{HINT}}</p>
+  <div class="after" id="after">
+    <p class="sign">{{SIGN_OFF}}</p>
+    <button class="again" id="again">{{AGAIN_BUTTON}}</button>
+  </div>
+</main>
+<canvas id="confetti"></canvas>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    RECIPIENT: 'Their Name',
+    SENDER: 'Your Name',
+    PAGE_TITLE: 'A surprise for {{RECIPIENT}}',
+
+    TITLE: 'You have a surprise waiting',
+    TICKET_LEFT: 'ADMIT ONE',
+    TICKET_RIGHT: 'No. 001',
+    FOIL_TEXT: 'Scratch here',
+    HINT: 'Scratch the gold with your finger',
+
+    // What's under the foil
+    PRIZE_LABEL: 'You won',
+    PRIZE_TITLE: '[The gift or date, e.g. A dinner date]',
+    PRIZE_DETAILS: '[Details, e.g. Saturday at 8pm. I am picking you up.]',
+
+    FINE_PRINT: 'Valid forever. Redeem with a hug.',
+    SIGN_OFF: '— {{SENDER}}',
+    AGAIN_BUTTON: 'Scratch it again',
+
+    NTFY_TOPIC: ''                    // optional: your ntfy.sh topic to get a phone ping when they reveal it
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+  })();
+  function notify(msg) {
+    if (!CONFIG.NTFY_TOPIC) return;
+    fetch('https://ntfy.sh/' + CONFIG.NTFY_TOPIC, { method: 'POST', body: msg, keepalive: true }).catch(() => {});
+  }
+
+  {
+    const $ = id => document.getElementById(id);
+    const foil = $('foil'), fx = foil.getContext('2d');
+    let done = false, moves = 0, last = null;
+
+    function paint() {
+      const r = foil.getBoundingClientRect(), d = devicePixelRatio || 1;
+      foil.width = r.width * d; foil.height = r.height * d;
+      fx.setTransform(d, 0, 0, d, 0, 0);
+      fx.globalCompositeOperation = 'source-over';
+      const g = fx.createLinearGradient(0, 0, r.width, r.height);
+      g.addColorStop(0, '#C8922E'); g.addColorStop(.35, '#F3D27A'); g.addColorStop(.5, '#FFF0B8');
+      g.addColorStop(.65, '#E8B74A'); g.addColorStop(1, '#B07A22');
+      fx.fillStyle = g; fx.fillRect(0, 0, r.width, r.height);
+      // sparkle texture
+      for (let i = 0; i < 260; i++) {
+        fx.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.35)' : 'rgba(120,70,10,.18)';
+        fx.fillRect(Math.random() * r.width, Math.random() * r.height, 1.5, 1.5);
+      }
+      // little hearts pattern
+      fx.fillStyle = 'rgba(140,80,10,.18)';
+      fx.font = '600 15px "Work Sans", sans-serif';
+      for (let y = 22; y < r.height; y += 34) for (let x = (y / 34 % 2) * 22; x < r.width; x += 44) fx.fillText('♥', x, y);
+      fx.fillStyle = 'rgba(80,40,0,.75)';
+      fx.font = '700 ' + Math.round(r.width / 12) + 'px "Work Sans", sans-serif';
+      fx.textAlign = 'center'; fx.textBaseline = 'middle';
+      fx.fillText(tpl(CONFIG.FOIL_TEXT).toUpperCase(), r.width / 2, r.height / 2);
+      fx.globalCompositeOperation = 'destination-out';
+      fx.lineCap = 'round'; fx.lineJoin = 'round';
+    }
+
+    function pos(e) { const r = foil.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    function scratch(p) {
+      const w = Math.max(28, foil.clientWidth / 9);
+      fx.lineWidth = w;
+      fx.beginPath();
+      fx.moveTo(last ? last.x : p.x, last ? last.y : p.y);
+      fx.lineTo(p.x + .01, p.y);
+      fx.stroke();
+      last = p;
+      if (++moves % 12 === 0) check();
+    }
+    function check() {
+      const { width, height } = foil;
+      const data = fx.getImageData(0, 0, width, height).data;
+      let clear = 0, total = 0;
+      for (let i = 3; i < data.length; i += 4 * 37) { total++; if (data[i] < 40) clear++; }
+      if (clear / total > .6) reveal();
+    }
+    function reveal() {
+      if (done) return;
+      done = true;
+      foil.classList.add('gone');
+      $('hint').textContent = '';
+      $('after').classList.add('on');
+      notify(tpl('{{RECIPIENT}} revealed the scratch card'));
+      confetti();
+    }
+
+    foil.addEventListener('pointerdown', e => { if (done) return; foil.setPointerCapture(e.pointerId); last = null; scratch(pos(e)); });
+    foil.addEventListener('pointermove', e => { if (done || !foil.hasPointerCapture(e.pointerId)) return; scratch(pos(e)); });
+    foil.addEventListener('pointerup', () => { last = null; if (!done) check(); });
+    foil.addEventListener('pointercancel', () => { last = null; });
+
+    $('again').addEventListener('click', () => {
+      done = false; moves = 0;
+      $('after').classList.remove('on');
+      $('hint').textContent = tpl(CONFIG.HINT);
+      paint();
+      foil.classList.remove('gone');
+    });
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!done && !moves) paint(); });
+    paint();
+    addEventListener('resize', () => { if (!done && !moves) paint(); });
+
+    // confetti
+    const cv = $('confetti'), cx = cv.getContext('2d');
+    function confetti() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+      const pal = ['#E8B74A', '#FFF3E6', '#F6C9CF', '#FFF0B8'];
+      let parts = [];
+      for (let i = 0; i < 160; i++) parts.push({
+        x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5,
+        vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 4,
+        r: 5 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * .25, c: pal[i % pal.length]
+      });
+      (function draw() {
+        cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        cx.clearRect(0, 0, innerWidth, innerHeight);
+        parts.forEach(p => {
+          p.x += p.vx + Math.sin(p.a) * .6; p.y += p.vy; p.a += p.va;
+          cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a);
+          cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore();
+        });
+        parts = parts.filter(p => p.y < innerHeight + 30);
+        if (parts.length) requestAnimationFrame(draw);
+        else cx.clearRect(0, 0, innerWidth, innerHeight);
+      })();
+    }
+  }
+</script>
+</body>
+</html>
